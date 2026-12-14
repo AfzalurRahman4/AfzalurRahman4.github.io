@@ -1,0 +1,16 @@
+<button id="theme" type="button" aria-label="Switch between light and dark mode">
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+</button>
+<script>
+  document.getElementById('theme')?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('theme', next);
+    window.dispatchEvent(new Event('themechange'));
+  });
+</script>
+<style>
+  button { display: grid; place-items: center; width: 40px; height: 40px; margin-right: -11px; border: 0; background: none; color: var(--soft); cursor: pointer; border-radius: 50%; }
+  button:hover { color: var(--ink); }
+</style>

@@ -1,0 +1,40 @@
+/* Colors come from the H&E stain used on tissue slides: hematoxylin violet and eosin pink. */
+:root {
+  color-scheme: light;
+  --bg: #f8f7fa; --ink: #231b35; --soft: #655d77; --line: #dedae6; --accent: #b02a63;
+  --scan-skull: #b9b2c8; --scan-grey: #dc93b3; --scan-line: #8d2a5a; --scan-white: #f6e3ec; --scan-deep: #3a2a5c;
+  --sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --serif: 'Literata Variable', Georgia, serif;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #15111e; --ink: #edeaf3; --soft: #a8a0ba; --line: #332c43; --accent: #f391b7;
+  --scan-skull: #5a5070; --scan-grey: #a34a75; --scan-line: #f0a3c3; --scan-white: #4a2a4a; --scan-deep: #0d0a14;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.2; font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.1rem); letter-spacing: -0.025em; line-height: 1.08; }
+h2 { font-size: 1.5rem; letter-spacing: -0.015em; }
+p { text-wrap: pretty; }
+ul.plain { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.wrap { width: min(62rem, 100% - 2.5rem); margin-inline: auto; }
+.page { padding-block: clamp(2rem, 6vw, 4.5rem) 4rem; }
+.lede { font-size: 1.25rem; line-height: 1.5; color: var(--soft); max-width: 40rem; margin-top: 1rem; }
+.section { margin-top: clamp(3rem, 7vw, 5rem); }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.1rem; }
+.stack > * + * { margin-top: 1rem; }
+.measure { max-width: 42rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  @page { size: letter; margin: 0.5in 0.6in; }
+  .no-print, header.site, footer.site { display: none !important; }
+  :root, :root[data-theme='dark'] { color-scheme: light; --bg: #fff; --ink: #000; --soft: #444; --line: #bbb; --accent: #444; }
+  .wrap { width: 100%; }
+  .page { padding: 0; }
+}

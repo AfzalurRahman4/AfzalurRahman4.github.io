@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate, readingTime } from '../../data/posts';
+const posts = await getPosts();
+---
+<Base title="Blog" description="Writing by Afzalur Rahman on medicine, clinical research and AI.">
+  <h1>Blog</h1>
+  <p class="lede">{posts.length ? 'Notes on medicine, clinical research and AI.' : 'My first post is on the way.'}</p>
+  {posts.length > 0 && (
+    <ul class="plain list">
+      {posts.map((p) => (
+        <li>
+          <h2><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
+          <p>{p.data.summary}</p>
+          <p class="meta">{p.data.draft && <strong>Draft, only visible to you. </strong>}{formatDate(p.data.date)}, {readingTime(p)}</p>
+        </li>
+      ))}
+    </ul>
+  )}
+</Base>
+<style>
+  .list { margin-top: 2.5rem; max-width: 42rem; }
+  li { padding: 1.5rem 0; border-top: 1px solid var(--line); display: grid; gap: 0.4rem; }
+  h2 { font-size: 1.3rem; }
+  .meta { color: var(--soft); font-size: 0.95rem; }
+  strong { color: var(--accent); font-weight: 600; }
+</style>

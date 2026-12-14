@@ -1,0 +1,39 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate, readingTime } from '../../data/posts';
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+---
+<Base title={post.data.title} description={post.data.summary} type="article">
+  <article>
+    <h1>{post.data.title}</h1>
+    <p class="meta">{post.data.draft && <strong>Draft, only visible to you. </strong>}<time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>, {readingTime(post)}</p>
+    {toc.length > 2 && (
+      <nav aria-label="Contents"><ul class="plain">{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
+    )}
+    <div class="prose"><Content /></div>
+    <p class="back"><a href="/blog/">All posts</a></p>
+  </article>
+</Base>
+<style>
+  article { max-width: 40rem; margin-inline: auto; }
+  .meta { color: var(--soft); margin-top: 1rem; }
+  strong { color: var(--accent); font-weight: 600; }
+  nav { margin-top: 1.75rem; padding-block: 1rem; border-block: 1px solid var(--line); }
+  nav li { padding: 0.15rem 0; }
+  .prose { font: 400 1.125rem/1.7 var(--serif); margin-top: 2rem; overflow-wrap: break-word; }
+  .prose :global(> * + *) { margin-top: 1.2rem; }
+  .prose :global(h2), .prose :global(h3) { font-family: var(--sans); margin-top: 2.5rem; scroll-margin-top: 1rem; }
+  .prose :global(h2 + *) { margin-top: 0.75rem; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3rem; margin-bottom: 0; }
+  .prose :global(blockquote) { margin-inline: 0; padding-left: 1.25rem; border-left: 2px solid var(--accent); color: var(--soft); }
+  .prose :global(img) { max-width: 100%; height: auto; }
+  .prose :global(pre) { overflow-x: auto; padding: 1rem; border-radius: 6px; font-size: 0.9rem; }
+  .prose :global(:not(pre) > code) { font-size: 0.88em; background: var(--line); padding: 0.1em 0.35em; border-radius: 4px; }
+  .back { margin-top: 3rem; }
+</style>

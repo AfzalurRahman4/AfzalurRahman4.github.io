@@ -1,0 +1,23 @@
+---
+import type { Job } from '../data/resume';
+interface Props { job: Job; full?: boolean }
+const { job, full = false } = Astro.props;
+---
+<li class="job">
+  <p class="dates">{job.dates}</p>
+  <div>
+    <h3>{job.role}</h3>
+    <p class="org">{job.org}{full && <span>, {job.place}</span>}</p>
+    {full ? <ul class="points">{job.points.map((p) => <li>{p}</li>)}</ul> : <p class="short">{job.short}</p>}
+  </div>
+</li>
+<style>
+  .job { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0.25rem 1.5rem; padding: 1.35rem 0; border-top: 1px solid var(--line); }
+  .dates { color: var(--soft); font-variant-numeric: tabular-nums; }
+  h3 { font-size: 1.1rem; line-height: 1.5; }
+  .org { color: var(--soft); }
+  .short { margin-top: 0.35rem; }
+  .points { list-style: disc; margin: 0.7rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; max-width: 68ch; }
+  .points li::marker { color: var(--accent); }
+  @media (max-width: 640px) { .job { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+---
+<Base title="About" description="About Afzalur Rahman: background, interests and contact details.">
+  <h1>About me</h1>
+  <div class="stack measure body">
+    <p>I’m Afzalur. I’m interested in medicine and in research of all kinds, especially clinical research and AI.</p>
+    <p>I studied biomedical sciences at the University at Buffalo and graduated summa cum laude in 2025. While I was there I worked as a lab technician, where I set up experiments, ran instruments and helped teach human anatomy.</p>
+    <p>I also spent two years as a patient care technician in urgent care. After that I worked in Mohs surgery, where skin cancer is removed one layer at a time, and in a neuro-oncology and AI research lab that studies brain tumors.</p>
+  </div>
+
+  <section class="section measure stack">
+    <h2>Get in touch</h2>
+    <p>I’m happy to talk about medicine, research or working together.</p>
+    <p class="mail"><a href={`mailto:${profile.email}`}>{profile.email}</a> <button id="copy" type="button" data-email={profile.email}>Copy</button></p>
+    <p><a href={profile.linkedin}>Find me on LinkedIn</a></p>
+  </section>
+
+  <section class="section measure stack">
+    <h2>About the brain on the home page</h2>
+    <p>Radiologists read a scan by moving through it slice by slice, and the drawing works the same way. It’s made from a formula that runs in your browser, so it isn’t anatomically exact and contains no patient data. The pink and violet come from H&amp;E, a stain commonly used on tissue slides.</p>
+  </section>
+</Base>
+<script>
+  const b = document.getElementById('copy') as HTMLButtonElement;
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.email!); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Couldn’t copy'; }
+    setTimeout(() => (b.textContent = 'Copy'), 2000);
+  });
+</script>
+<style>
+  .body { margin-top: 1.5rem; font-size: 1.125rem; }
+  .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+  button { font: inherit; font-size: 0.95rem; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 0.25rem 0.75rem; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+</style>

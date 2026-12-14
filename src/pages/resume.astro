@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Job from '../components/Job.astro';
+import { profile } from '../data/profile';
+import { education, jobs, certifications } from '../data/resume';
+---
+<Base title="Resume" description="Education, clinical experience and research experience of Afzalur Rahman.">
+  <div class="top">
+    <h1><span class="screen">Resume</span><span class="print">{profile.name}</span></h1>
+    <a class="download no-print" href={profile.resumePdf} download>Download PDF</a>
+  </div>
+  <p class="print contact">{profile.email} | linkedin.com/in/afzalur-rahman-b59094178</p>
+
+  <section>
+    <h2>Education</h2>
+    <ul class="plain">
+      {education.map((e) => (
+        <li class="edu"><p class="soft">{e.dates}</p><div><h3>{e.school}</h3><p>{e.degree}</p><p class="soft">{e.place}</p></div></li>
+      ))}
+    </ul>
+  </section>
+  <section>
+    <h2>Experience</h2>
+    <ul class="plain jobs">{jobs.map((job) => <Job job={job} full />)}</ul>
+  </section>
+  <section>
+    <h2>Certifications</h2>
+    <ul class="plain certs">{certifications.map((c) => <li>{c}</li>)}</ul>
+  </section>
+</Base>
+<style>
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .print { display: none; }
+  .download { background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 600; padding: 0.6rem 1.1rem; border-radius: 6px; }
+  .download:hover { color: var(--bg); background: var(--ink); }
+  section { margin-top: 3rem; }
+  h2 { margin-bottom: 1rem; }
+  .edu { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0.25rem 1.5rem; border-top: 1px solid var(--line); padding-top: 1.35rem; }
+  .edu h3 { font-size: 1.1rem; line-height: 1.5; }
+  .soft { color: var(--soft); }
+  .certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0.5rem 2rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
+  @media (max-width: 640px) { .edu { grid-template-columns: minmax(0, 1fr); } }
+  @media print {
+    .screen { display: none; }
+    .print { display: block; }
+    h1 { font-size: 19pt; }
+    h2 { font-size: 11pt; margin-bottom: 3pt; break-after: avoid; }
+    section { margin-top: 8pt; font-size: 9pt; line-height: 1.32; }
+    .contact { font-size: 9pt; margin-top: 2pt; }
+    .edu, .jobs :global(.job) { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12pt; }
+    .edu { padding-top: 4pt; }
+    .edu > p, .jobs :global(.dates) { order: 2; }
+    .edu h3, .jobs :global(h3) { font-size: 9.5pt; line-height: 1.32; }
+    .jobs :global(.job) { padding: 4pt 0; break-inside: avoid; }
+    .jobs :global(.points) { margin: 2pt -1.1in 0 0; gap: 0.5pt; max-width: none; list-style: disc; }
+    .certs { padding-top: 4pt; display: flex; flex-wrap: wrap; gap: 0 16pt; }
+  }
+</style>
