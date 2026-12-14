@@ -4,7 +4,7 @@ import Job from '../components/Job.astro';
 import { profile } from '../data/profile';
 import { education, jobs, certifications } from '../data/resume';
 ---
-<Base title="Resume" description="Education, clinical experience and research experience of Afzalur Rahman.">
+<Base wide title="Resume" description="Education, clinical experience and research experience of Afzalur Rahman.">
   <div class="top">
     <h1><span class="screen">Resume</span><span class="print">{profile.name}</span></h1>
     <a class="download no-print" href={profile.resumePdf} download>Download PDF</a>
@@ -21,7 +21,7 @@ import { education, jobs, certifications } from '../data/resume';
   </section>
   <section>
     <h2>Experience</h2>
-    <ul class="plain jobs">{jobs.map((job) => <Job job={job} full />)}</ul>
+    <ul class="plain jobs">{jobs.map((job) => <Job job={job} />)}</ul>
   </section>
   <section>
     <h2>Certifications</h2>
