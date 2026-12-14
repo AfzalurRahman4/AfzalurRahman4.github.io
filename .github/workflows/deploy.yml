@@ -14,8 +14,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # For a custom domain, set a repository variable named SITE_URL.
-      SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io', github.repository_owner) }}
+      # The site address, used for share previews, the sitemap and RSS.
+      SITE_URL: https://afzalurrahman.me
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6

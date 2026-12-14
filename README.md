@@ -7,4 +7,4 @@
 - `src/content/blog/` holds blog posts. Copy the template there to start one.
 - `npm run assets` remakes the resume PDF and link preview image. Run it after changing your resume.
 
-Pushing to the `main` branch on GitHub publishes the site, once Pages is set to "GitHub Actions" in the repository settings. The repository must be named `<username>.github.io`.
+Pushing to the `main` branch on GitHub publishes the site, once Pages is set to "GitHub Actions" in the repository settings. The repository must be named `<username>.github.io`. The site address is https://afzalurrahman.me (domain at GoDaddy, set in the Pages settings and `SITE_URL` in `.github/workflows/deploy.yml`).
