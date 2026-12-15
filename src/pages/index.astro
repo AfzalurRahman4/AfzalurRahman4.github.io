@@ -43,7 +43,7 @@ const posts = (await getPosts()).slice(0, 5);
               ))}
             </p>
             <p class="venue">
-              {[r.code, r.kind, `${r.venue} (${r.short})`, r.dates].filter(Boolean).join(' · ')}
+              {[r.code, r.kind, `${r.venue} (${r.short})`].filter(Boolean).join(' · ')} · <span class="when">{r.dates}</span>
               {r.upcoming && <span class="tag">Upcoming</span>}
             </p>
           </li>
@@ -151,7 +151,7 @@ const posts = (await getPosts()).slice(0, 5);
   .authors { margin-top: 0.2rem; color: var(--soft); font-size: 0.95rem; }
   .authors strong { color: var(--ink); }
   .venue { margin-top: 0.15rem; color: var(--soft); font-size: 0.9rem; }
-  .venue .tag { white-space: nowrap; }
+  .venue .when, .venue .tag { white-space: nowrap; }
 
   .post { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 1rem; padding: 0.4rem 0; }
   @media (prefers-reduced-motion: reduce) { summary svg, details::details-content, .pills a { transition: none; } }
