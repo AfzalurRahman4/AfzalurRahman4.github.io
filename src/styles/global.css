@@ -4,12 +4,19 @@
   --bg: light-dark(#fcfcfa, #111413); --raised: light-dark(#ffffff, #1b201e);
   --ink: light-dark(#212121, #ececec); --soft: light-dark(#5f6368, #a6abb0);
   --line: light-dark(#e3e5e8, #2c3034); --accent: light-dark(#0b6e5c, #6fd0b8);
+  /* The faint grid behind the page. */
+  --grid: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.06)); --grid-size: 28px;
   --sans: 'Lato', system-ui, sans-serif;
   --serif: 'Literata Variable', Georgia, serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); }
+body {
+  margin: 0; color: var(--ink); font: 400 1.0625rem/1.6 var(--sans);
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size); background-position: center top; background-attachment: fixed;
+}
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { line-height: 1.2; font-weight: 700; text-wrap: balance; }
 h1 { font-size: clamp(2rem, 1.6rem + 1.8vw, 2.6rem); letter-spacing: -0.025em; line-height: 1.1; }
@@ -25,6 +32,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 @media print {
   @page { size: letter; margin: 0.5in 0.6in; }
   .no-print { display: none !important; }
+  body { background-image: none; }
   :root { color-scheme: light; --bg: #fff; --ink: #000; --soft: #444; --line: #bbb; --accent: #444; }
   .wrap, .wrap.wide { width: 100%; padding: 0; }
 }

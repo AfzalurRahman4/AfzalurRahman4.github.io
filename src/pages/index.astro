@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { profile } from '../data/profile';
 import { jobs, education } from '../data/resume';
+import { research } from '../data/research';
 import { getPosts, formatDate } from '../data/posts';
 // Your photo. Replace src/assets/photo.jpg to change it (a square photo works best).
 import photo from '../assets/photo.jpg';
@@ -28,6 +29,28 @@ const posts = (await getPosts()).slice(0, 5);
     <p>I’m an incoming medical student at <a href="#dyu">D’Youville University</a>, starting in fall 2027, with a particular interest in the intersection of <strong>medicine</strong>, <strong>clinical research</strong>, and <strong>artificial intelligence</strong>.</p>
     <p>My goal is to translate advances in research and technology into <strong>better patient care</strong> and <strong>expand access to healthcare</strong> for underserved communities.</p>
   </div>
+
+  {research.length > 0 && (
+    <section id="research">
+      <h2>Research</h2>
+      <ol class="plain papers">
+        {research.map((r) => (
+          <li>
+            <p class="paper-title">{r.title}</p>
+            <p class="authors">
+              {r.authors.map((a, i) => (
+                <Fragment>{i > 0 && ', '}{i === r.me ? <strong>{a}</strong> : a}</Fragment>
+              ))}
+            </p>
+            <p class="venue">
+              {[r.code, r.kind, `${r.venue} (${r.short})`, r.dates].filter(Boolean).join(' · ')}
+              {r.upcoming && <span class="tag">Upcoming</span>}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
 
   <section>
     <h2>Education</h2>
@@ -121,6 +144,15 @@ const posts = (await getPosts()).slice(0, 5);
   details::details-content { block-size: 0; overflow: clip; transition: block-size 0.25s ease-out, content-visibility 0.25s allow-discrete; }
   details[open]::details-content { block-size: auto; }
   details p { padding: 0.15rem 1.9rem 1.1rem 0; }
+  /* Research: title, authors with your name in bold, then where and when. */
+  .papers { display: grid; gap: 1.35rem; margin: 0; padding: 0; list-style: none; }
+  .papers li { padding-left: 1rem; border-left: 2px solid var(--line); }
+  .paper-title { font-weight: 700; line-height: 1.4; }
+  .authors { margin-top: 0.2rem; color: var(--soft); font-size: 0.95rem; }
+  .authors strong { color: var(--ink); }
+  .venue { margin-top: 0.15rem; color: var(--soft); font-size: 0.9rem; }
+  .venue .tag { white-space: nowrap; }
+
   .post { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 1rem; padding: 0.4rem 0; }
   @media (prefers-reduced-motion: reduce) { summary svg, details::details-content, .pills a { transition: none; } }
 </style>

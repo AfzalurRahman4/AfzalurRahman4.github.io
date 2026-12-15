@@ -2,6 +2,7 @@
 
 - `npm run dev` opens the site at http://localhost:4321, including draft posts.
 - `src/data/profile.ts` holds your name, email and the floating social buttons. Replace '#' with your link.
+- `src/data/research.ts` holds your research and exhibits, shown on the home page under the intro.
 - `src/data/resume.ts` holds your jobs (both the home page drop-downs and the resume), education and certifications.
 - `src/pages/index.astro` holds the intro text on the home page.
 - `src/content/blog/` holds blog posts. Copy the template there to start one.
