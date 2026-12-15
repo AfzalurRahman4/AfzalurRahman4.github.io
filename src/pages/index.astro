@@ -43,7 +43,7 @@ const posts = (await getPosts()).slice(0, 5);
               ))}
             </p>
             <p class="venue">
-              {[r.code, r.kind, `${r.venue} (${r.short})`].filter(Boolean).join(' · ')} · <span class="when">{r.dates}</span>
+              {[r.code, r.kind, `${r.venue} (${r.short})`].filter(Boolean).join(' · ')} <span class="when">· {r.dates}</span>
               {r.upcoming && <span class="tag">Upcoming</span>}
             </p>
           </li>
