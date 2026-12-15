@@ -12,12 +12,21 @@ export interface Job {
   points: string[];
 }
 
+// years is the short date shown on the home page; dates is for the resume.
 export const education = [
+  {
+    school: "D'Youville University College of Osteopathic Medicine",
+    degree: 'Doctor of Osteopathic Medicine (D.O.), Class of 2031',
+    place: 'Buffalo, NY',
+    dates: 'Starting Fall 2027',
+    years: 'Starts fall 2027',
+  },
   {
     school: 'University at Buffalo',
     degree: 'Bachelor of Science in Biomedical Sciences, summa cum laude',
     place: 'Buffalo, NY',
     dates: '2021 – 2025',
+    years: '2021–2025',
   },
 ];
 

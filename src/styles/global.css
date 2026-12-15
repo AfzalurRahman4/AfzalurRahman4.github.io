@@ -1,25 +1,25 @@
-/* Follows the visitor's light or dark setting. The accent is surgical-scrub green. */
+/* Lato with a deep green accent. Follows the visitor's light or dark setting. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#fbfcfb, #0e1211); --raised: light-dark(#ffffff, #1a201e);
-  --ink: light-dark(#16201d, #eaf0ee); --soft: light-dark(#5a6764, #98a5a1);
-  --line: light-dark(#dfe5e3, #29312f); --accent: light-dark(#0a6b5b, #74d3bd);
-  --sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --bg: light-dark(#fcfcfa, #111413); --raised: light-dark(#ffffff, #1b201e);
+  --ink: light-dark(#212121, #ececec); --soft: light-dark(#5f6368, #a6abb0);
+  --line: light-dark(#e3e5e8, #2c3034); --accent: light-dark(#0b6e5c, #6fd0b8);
+  --sans: 'Lato', system-ui, sans-serif;
   --serif: 'Literata Variable', Georgia, serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); }
 h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { line-height: 1.2; font-weight: 600; text-wrap: balance; }
+h1, h2, h3 { line-height: 1.2; font-weight: 700; text-wrap: balance; }
 h1 { font-size: clamp(2rem, 1.6rem + 1.8vw, 2.6rem); letter-spacing: -0.025em; line-height: 1.1; }
 h2 { font-size: 1.25rem; letter-spacing: -0.01em; }
 p { text-wrap: pretty; }
 ul.plain { list-style: none; margin: 0; padding: 0; }
-a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
-a:hover { color: var(--accent); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.wrap { width: min(36rem, 100% - 2.5rem); margin-inline: auto; padding-block: clamp(3.5rem, 12vh, 7rem) 8rem; }
+.wrap { width: min(38rem, 100% - 2.5rem); margin-inline: auto; padding-block: clamp(3.5rem, 12vh, 7rem) 8rem; }
 .wrap.wide { width: min(54rem, 100% - 2.5rem); }
 .lede { font-size: 1.2rem; line-height: 1.5; color: var(--soft); margin-top: 1rem; }
 @media print {

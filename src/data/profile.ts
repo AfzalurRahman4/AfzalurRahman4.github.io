@@ -1,8 +1,11 @@
 // Edit this file to change your name, email and links everywhere on the site.
 export const profile = {
   name: 'Afzalur Rahman',
-  role: 'Medicine, clinical research and AI',
-  description: 'The personal website of Afzalur Rahman: medicine, clinical research and AI.',
+  role: 'Medical Student',
+  // The small line under your title at the top of the home page.
+  tagline: "D.O. Class of 2031, D'Youville University",
+  photoAlt: 'Afzalur Rahman',
+  description: 'Afzalur Rahman, incoming medical student at D\'Youville University. Medicine, clinical research and AI.',
   email: 'rahmanafzalur6724@gmail.com',
   resumePdf: '/Afzalur-Rahman-Resume.pdf',
 };
