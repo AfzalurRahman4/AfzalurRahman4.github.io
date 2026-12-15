@@ -1,11 +1,11 @@
-/* Lato with a deep green accent. Follows the visitor's light or dark setting. */
+/* Lato with a deep green accent on a black page. The light values are kept for printing. */
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#fcfcfa, #111413); --raised: light-dark(#ffffff, #1b201e);
+  color-scheme: dark;
+  --bg: light-dark(#fcfcfa, #000000); --raised: light-dark(#ffffff, #151817);
   --ink: light-dark(#212121, #ececec); --soft: light-dark(#5f6368, #a6abb0);
   --line: light-dark(#e3e5e8, #2c3034); --accent: light-dark(#0b6e5c, #6fd0b8);
-  /* The faint grid behind the page. */
-  --grid: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.06)); --grid-size: 28px;
+  /* The faint white dotted grid behind the page. */
+  --grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M0 .5H28M.5 0V28' fill='none' stroke='white' stroke-opacity='.18' stroke-dasharray='2 2'/%3E%3C/svg%3E");
   --sans: 'Lato', system-ui, sans-serif;
   --serif: 'Literata Variable', Georgia, serif;
 }
@@ -14,8 +14,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; color: var(--ink); font: 400 1.0625rem/1.6 var(--sans);
   background-color: var(--bg);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: var(--grid-size) var(--grid-size); background-position: center top; background-attachment: fixed;
+  background-image: var(--grid); background-position: center top; background-attachment: fixed;
 }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { line-height: 1.2; font-weight: 700; text-wrap: balance; }
